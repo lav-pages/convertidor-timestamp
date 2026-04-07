@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Convertidor Timestamp</title>
+    <meta
+      name="description"
+      content="Convierte fecha humana a Unix timestamp y timestamp a fecha en segundos o milisegundos."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="card">
+        <header class="header">
+          <h1>Convertidor de Timestamp</h1>
+          <p>Convierte fecha a Unix y Unix a fecha (UTC y local).</p>
+        </header>
+
+        <section class="block">
+          <h2>Fecha → Timestamp</h2>
+          <div class="field">
+            <label for="date-input">Fecha y hora</label>
+            <input id="date-input" type="text" placeholder="Selecciona fecha y hora" />
+          </div>
+          <div class="actions">
+            <button type="button" id="to-ts-btn">Convertir a timestamp</button>
+            <button type="button" id="copy-ts-btn" class="secondary">Copiar</button>
+          </div>
+          <div class="result">
+            <p><strong>Segundos:</strong> <span id="ts-seconds-output">-</span></p>
+            <p><strong>Milisegundos:</strong> <span id="ts-millis-output">-</span></p>
+          </div>
+        </section>
+
+        <section class="block">
+          <h2>Timestamp → Fecha</h2>
+          <div class="field">
+            <label for="timestamp-input">Timestamp (10 o 13 dígitos)</label>
+            <input id="timestamp-input" type="text" inputmode="numeric" placeholder="Ej. 1700000000" />
+          </div>
+          <div class="actions">
+            <button type="button" id="to-date-btn">Convertir a fecha</button>
+            <button type="button" id="copy-date-btn" class="secondary">Copiar</button>
+          </div>
+          <div class="result">
+            <p><strong>UTC:</strong> <span id="date-utc-output">-</span></p>
+            <p><strong>Local:</strong> <span id="date-local-output">-</span></p>
+          </div>
+        </section>
+
+        <div class="actions">
+          <button type="button" id="now-btn" class="ghost">Usar fecha actual</button>
+          <button type="button" id="clear-btn" class="ghost">Limpiar</button>
+        </div>
+
+        <p id="status-message" class="status" role="alert" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/es.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
